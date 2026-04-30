@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beer Hatch — Mockup 1: Dark Editorial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#0a0a0a;--dark:#111;--card:#1a1a1a;--border:#222;
+  --amber:#d4a843;--amber2:#b88c2a;--cream:#f5f0e0;--white:#ffffff;
+  --sub:#888;--mid:#444;
+}
+body{background:var(--black);color:var(--white);font-family:'Inter',sans-serif;font-size:15px}
+
+/* NAV */
+nav{
+  position:sticky;top:0;z-index:100;background:rgba(10,10,10,.96);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);padding:0 5%;
+  display:flex;align-items:center;justify-content:space-between;height:64px
+}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:.08em;color:var(--amber)}
+.logo span{color:var(--white)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:#aaa;text-decoration:none;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;font-weight:500;transition:color .2s}
+.nav-links a:hover{color:var(--amber)}
+.nav-right{display:flex;align-items:center;gap:1.5rem}
+.nav-right a{color:#aaa;text-decoration:none;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;font-weight:500}
+.cart-btn{
+  background:var(--amber);color:var(--black);padding:.45rem 1.1rem;border-radius:4px;
+  font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;text-decoration:none
+}
+
+/* HERO */
+.hero{
+  min-height:92vh;display:flex;flex-direction:column;justify-content:flex-end;
+  padding:0 5% 6%;
+  background:linear-gradient(160deg,#0a0a0a 30%,#1a1206 70%,#2a1800 100%);
+  position:relative;overflow:hidden
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 60% at 70% 40%,rgba(212,168,67,.12),transparent);
+  pointer-events:none
+}
+.hero-label{
+  font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);
+  font-weight:600;margin-bottom:1.5rem;display:flex;align-items:center;gap:.8rem
+}
+.hero-label::before{content:'';display:block;width:40px;height:1px;background:var(--amber)}
+.hero h1{
+  font-family:'Bebas Neue',sans-serif;font-size:clamp(4rem,9vw,8rem);
+  line-height:.92;letter-spacing:.02em;color:var(--white);max-width:800px
+}
+.hero h1 em{color:var(--amber);font-style:normal}
+.hero-sub{
+  font-size:1.05rem;color:#999;margin-top:2rem;max-width:480px;line-height:1.65;font-weight:300
+}
+.hero-ctas{display:flex;gap:1rem;margin-top:2.5rem;align-items:center}
+.btn-primary{
+  background:var(--amber);color:var(--black);padding:.85rem 2.2rem;
+  font-size:.85rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  text-decoration:none;display:inline-block;transition:background .2s
+}
+.btn-ghost{
+  border:1px solid #444;color:#aaa;padding:.85rem 2.2rem;
+  font-size:.85rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;
+  text-decoration:none;display:inline-block;transition:all .2s
+}
+.hero-stat-row{
+  position:absolute;right:5%;bottom:6%;display:flex;gap:3rem
+}
+.hero-stat{text-align:right}
+.hero-stat-num{font-family:'Bebas Neue',sans-serif;font-size:2.8rem;color:var(--amber);line-height:1}
+.hero-stat-label{font-size:.7rem;color:var(--sub);letter-spacing:.12em;text-transform:uppercase;margin-top:.3rem}
+
+/* TICKER */
+.ticker{
+  background:var(--amber);padding:.55rem 0;overflow:hidden;
+  white-space:nowrap;font-size:.75rem;font-weight:700;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--black)
+}
+.ticker-inner{display:inline-block;animation:ticker 30s linear infinite}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker-sep{margin:0 2rem;opacity:.4}
+
+/* SECTION HEADINGS */
+.section{padding:5rem 5%}
+.section-label{
+  font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);
+  font-weight:600;margin-bottom:.75rem
+}
+.section-title{
+  font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,4vw,3.2rem);
+  letter-spacing:.03em;line-height:1
+}
+.section-sub{color:var(--sub);font-size:.9rem;margin-top:.6rem;max-width:500px;line-height:1.65}
+
+/* FEATURED PRODUCTS */
+.products-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+  gap:1px;margin-top:3rem;background:var(--border)
+}
+.product-card{
+  background:var(--card);padding:0;overflow:hidden;cursor:pointer;
+  transition:transform .25s;position:relative
+}
+.product-card:hover .product-img{transform:scale(1.04)}
+.product-img{
+  height:220px;overflow:hidden;
+  display:flex;align-items:flex-end;justify-content:flex-start;padding:1.2rem;
+  position:relative
+}
+.product-img::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,.6) 0%,transparent 60%)
+}
+.product-can{
+  width:100%;height:100%;position:absolute;inset:0;
+  transition:transform .4s ease
+}
+.product-brewery{
+  font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:rgba(255,255,255,.7);position:relative;z-index:1
+}
+.product-body{padding:1rem 1rem .9rem}
+.product-name{font-size:.92rem;font-weight:600;margin-bottom:.25rem}
+.product-style{font-size:.75rem;color:var(--sub)}
+.product-foot{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.75rem 1rem;border-top:1px solid var(--border)
+}
+.product-price{font-size:.9rem;font-weight:700;color:var(--amber)}
+.btn-add{
+  width:28px;height:28px;background:var(--amber);border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;font-size:1rem;color:var(--black);
+  font-weight:700
+}
+
+/* Product gradient "labels" — simulate beer can art */
+.g1{background:linear-gradient(135deg,#1a3a2a,#0d5c3a,#1a4a2a)}
+.g2{background:linear-gradient(135deg,#1a1a3a,#0d1a5c,#2a1a6a)}
+.g3{background:linear-gradient(135deg,#3a1a0d,#8b2400,#c43d00)}
+.g4{background:linear-gradient(135deg,#2a0d1a,#5c0d2a,#8b1a3a)}
+.g5{background:linear-gradient(135deg,#0d2a3a,#0d4a5c,#1a6a7a)}
+.g6{background:linear-gradient(135deg,#1a2a0d,#3a5c0d,#4a7a1a)}
+.can-label{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:.3rem;padding:1rem
+}
+.can-label .cl-brewery{font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.can-label .cl-name{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:.05em;color:#fff;text-align:center;line-height:1.1}
+.can-label .cl-style{font-size:.62rem;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.1em}
+.can-label .cl-abv{
+  margin-top:.3rem;font-size:.72rem;font-weight:700;color:var(--amber);
+  border:1px solid var(--amber);padding:.15rem .4rem;letter-spacing:.05em
+}
+
+/* SERVICES */
+.services{background:#111;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.services-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  divide-x:1px solid var(--border)
+}
+.service-card{
+  padding:3.5rem 3rem;border-right:1px solid var(--border);
+  position:relative;overflow:hidden
+}
+.service-card:last-child{border-right:none}
+.service-card::before{
+  content:attr(data-num);position:absolute;top:2rem;right:2rem;
+  font-family:'Bebas Neue',sans-serif;font-size:5rem;color:var(--border);line-height:1
+}
+.service-icon{font-size:1.8rem;margin-bottom:1.25rem}
+.service-name{
+  font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:.03em;margin-bottom:.75rem
+}
+.service-desc{font-size:.85rem;color:var(--sub);line-height:1.65}
+.service-link{
+  display:inline-block;margin-top:1.5rem;font-size:.75rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--amber);text-decoration:none;font-weight:600;
+  border-bottom:1px solid var(--amber);padding-bottom:.15rem
+}
+
+/* BREWERIES */
+.breweries{background:var(--black)}
+.brewery-strip{
+  display:flex;gap:0;overflow-x:auto;scrollbar-width:none;margin-top:3rem;
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border)
+}
+.brewery-strip::-webkit-scrollbar{display:none}
+.brewery-name{
+  padding:1.4rem 2rem;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--sub);white-space:nowrap;border-right:1px solid var(--border);
+  transition:color .2s;cursor:pointer
+}
+.brewery-name:hover{color:var(--amber)}
+
+/* ABOUT STRIP */
+.about-strip{
+  display:grid;grid-template-columns:1fr 1fr;min-height:520px;
+  border-top:1px solid var(--border)
+}
+.about-img{
+  background:linear-gradient(160deg,#1a1206,#2a2000,#1a0d00);
+  display:flex;align-items:center;justify-content:center;font-size:5rem;
+  position:relative;overflow:hidden
+}
+.about-img::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 40% 50%,rgba(212,168,67,.2),transparent 70%)
+}
+.about-text{
+  padding:5rem 5%;background:#111;
+  display:flex;flex-direction:column;justify-content:center
+}
+.about-quote{
+  font-family:'Bebas Neue',sans-serif;font-size:2.6rem;letter-spacing:.02em;
+  line-height:1.05;margin-bottom:1.5rem;color:var(--white)
+}
+.about-quote em{color:var(--amber);font-style:normal}
+.about-body{font-size:.88rem;color:var(--sub);line-height:1.75;max-width:460px}
+.about-body p{margin-bottom:1rem}
+
+/* EMAIL */
+.email-section{
+  background:var(--amber);padding:5rem 5%;text-align:center
+}
+.email-title{
+  font-family:'Bebas Neue',sans-serif;font-size:3rem;letter-spacing:.04em;color:var(--black);margin-bottom:.5rem
+}
+.email-sub{font-size:.9rem;color:rgba(0,0,0,.6);margin-bottom:2rem}
+.email-form{display:flex;gap:0;max-width:460px;margin:0 auto}
+.email-input{
+  flex:1;padding:.8rem 1.2rem;background:rgba(0,0,0,.12);border:none;
+  font-size:.9rem;color:var(--black);outline:none
+}
+.email-input::placeholder{color:rgba(0,0,0,.4)}
+.email-btn{
+  background:var(--black);color:var(--amber);padding:.8rem 1.8rem;
+  border:none;font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer
+}
+
+/* FOOTER */
+footer{
+  background:#060606;border-top:1px solid var(--border);
+  padding:4rem 5% 2rem
+}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+.footer-logo{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--amber);letter-spacing:.08em;margin-bottom:.75rem}
+.footer-tagline{font-size:.82rem;color:var(--sub);line-height:1.6;max-width:260px}
+.footer-heading{font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--white);font-weight:600;margin-bottom:1rem}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+.footer-links a{font-size:.82rem;color:var(--sub);text-decoration:none;transition:color .2s}
+.footer-links a:hover{color:var(--amber)}
+.footer-bottom{
+  border-top:1px solid var(--border);padding-top:1.5rem;
+  display:flex;justify-content:space-between;align-items:center
+}
+.footer-copy{font-size:.75rem;color:var(--mid)}
+.footer-social{display:flex;gap:1rem}
+.footer-social a{font-size:.75rem;color:var(--sub);text-decoration:none;letter-spacing:.08em;text-transform:uppercase}
+
+/* MOCKUP BADGE */
+.mockup-badge{
+  position:fixed;top:1rem;right:1rem;z-index:999;
+  background:var(--amber);color:var(--black);
+  padding:.4rem 1rem;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase
+}
+</style>
+</head>
+<body>
+
+<div class="mockup-badge">Mockup 1 — Dark Editorial</div>
+
+<nav>
+  <img src="https://aff480de1dda840513e6.cdn6.editmysite.com/uploads/b/aff480de1dda840513e6d8feb3c1758835b7e4bb98aee466c54dec89796c5bda/beerhatch%20horizontal_1603806323.png?width=800&optimize=medium" alt="Beer Hatch" style="height:38px;filter:brightness(0) invert(1)">
+  <ul class="nav-links">
+    <li><a href="#">Shop</a></li>
+    <li><a href="#">Breweries</a></li>
+    <li><a href="#">Gift Boxes</a></li>
+    <li><a href="#">Bar Hire</a></li>
+    <li><a href="#">Markets</a></li>
+    <li><a href="#">About</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="#">Sign In</a>
+    <a class="cart-btn" href="#">Basket (0)</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-label">Norwich Craft Beer Bottle Shop</div>
+  <h1>Drink <em>Better</em><br>Beer.</h1>
+  <p class="hero-sub">Carefully curated craft beer from the world's best independent breweries. Shipped to your door or visit us in Norwich.</p>
+  <div class="hero-ctas">
+    <a class="btn-primary" href="#">Shop All Beer</a>
+    <a class="btn-ghost" href="#">Explore Breweries</a>
+  </div>
+  <div class="hero-stat-row">
+    <div class="hero-stat"><div class="hero-stat-num">700+</div><div class="hero-stat-label">Beers in stock</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">50+</div><div class="hero-stat-label">Breweries</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">2</div><div class="hero-stat-label">Ways to get it</div></div>
+  </div>
+</section>
+
+<div class="ticker">
+  <span class="ticker-inner">
+    Duration Brewing <span class="ticker-sep">·</span> Burnt Mill <span class="ticker-sep">·</span> Ampersand <span class="ticker-sep">·</span> DEYA <span class="ticker-sep">·</span> Beak Brewery <span class="ticker-sep">·</span> All Day Brewing <span class="ticker-sep">·</span> Elusive Brewing <span class="ticker-sep">·</span> Abyss <span class="ticker-sep">·</span> Holy Goat <span class="ticker-sep">·</span> Radio City <span class="ticker-sep">·</span> Three Blind Mice <span class="ticker-sep">·</span> Kasteel <span class="ticker-sep">·</span> Paulaner <span class="ticker-sep">·</span>&nbsp;
+    Duration Brewing <span class="ticker-sep">·</span> Burnt Mill <span class="ticker-sep">·</span> Ampersand <span class="ticker-sep">·</span> DEYA <span class="ticker-sep">·</span> Beak Brewery <span class="ticker-sep">·</span> All Day Brewing <span class="ticker-sep">·</span> Elusive Brewing <span class="ticker-sep">·</span> Abyss <span class="ticker-sep">·</span> Holy Goat <span class="ticker-sep">·</span> Radio City <span class="ticker-sep">·</span> Three Blind Mice <span class="ticker-sep">·</span> Kasteel <span class="ticker-sep">·</span> Paulaner <span class="ticker-sep">·</span>&nbsp;
+  </span>
+</div>
+
+<section class="section">
+  <div class="section-label">New Arrivals</div>
+  <div style="display:flex;justify-content:space-between;align-items:flex-end">
+    <div>
+      <h2 class="section-title">Fresh<br>This Week</h2>
+    </div>
+    <a href="#" style="font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);text-decoration:none;font-weight:600;border-bottom:1px solid var(--amber);padding-bottom:.15rem">View All →</a>
+  </div>
+
+  <div class="products-grid">
+    <div class="product-card">
+      <div class="product-img g1">
+        <div class="can-label">
+          <span class="cl-brewery">Duration</span>
+          <span class="cl-name">Coastal<br>Highway</span>
+          <span class="cl-style">West Coast IPA</span>
+          <span class="cl-abv">7.0% ABV</span>
+        </div>
+      </div>
+      <div class="product-body">
+        <div class="product-brewery" style="font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--sub);margin-bottom:.2rem">Duration</div>
+        <div class="product-name">Coastal Highway</div>
+        <div class="product-style">West Coast IPA · 7.0%</div>
+      </div>
+      <div class="product-foot"><span class="product-price">£4.50</span><button class="btn-add">+</button></div>
+    </div>
+    <div class="product-card">
+      <div class="product-img g2">
+        <div class="can-label">
+          <span class="cl-brewery">Burnt Mill</span>
+          <span class="cl-name">Rivers<br>Edge</span>
+          <span class="cl-style">Hazy Pale Ale</span>
+          <span class="cl-abv">4.4% ABV</span>
+        </div>
+      </div>
+      <div class="product-body">
+        <div class="product-brewery" style="font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--sub);margin-bottom:.2rem">Burnt Mill</div>
+        <div class="product-name">Rivers Edge</div>
+        <div class="product-style">Hazy Pale Ale · 4.4%</div>
+      </div>
+      <div class="product-foot"><span class="product-price">£3.80</span><button class="btn-add">+</button></div>
+    </div>
+    <div class="product-card">
+      <div class="product-img g3">
+        <div class="can-label">
+          <span class="cl-brewery">Ampersand</span>
+          <span class="cl-name">Experiments<br>in Evil</span>
+          <span class="cl-style">BA Imperial Stout</span>
+          <span class="cl-abv">10.5% ABV</span>
+        </div>
+      </div>
+      <div class="product-body">
+        <div class="product-brewery" style="font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--sub);margin-bottom:.2rem">Ampersand</div>
+        <div class="product-name">Experiments in Evil</div>
+        <div class="product-style">Barrel Aged Imperial Stout · 10.5%</div>
+      </div>
+      <div class="product-foot"><span class="product-price">£6.50</span><button class="btn-add">+</button></div>
+    </div>
+    <div class="product-card">
+      <div class="product-img g4">
+        <div class="can-label">
+          <span class="cl-brewery">Holy Goat</span>
+          <span class="cl-name">Totem of<br>Skulls</span>
+          <span class="cl-style">Golden Sour</span>
+          <span class="cl-abv">5.7% ABV</span>
+        </div>
+      </div>
+      <div class="product-body">
+        <div class="product-brewery" style="font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--sub);margin-bottom:.2rem">Holy Goat</div>
+        <div class="product-name">Totem of Skulls</div>
+        <div class="product-style">Morello Cherries Golden Sour · 5.7%</div>
+      </div>
+      <div class="product-foot"><span class="product-price">£5.20</span><button class="btn-add">+</button></div>
+    </div>
+    <div class="product-card">
+      <div class="product-img g5">
+        <div class="can-label">
+          <span class="cl-brewery">Radio City</span>
+          <span class="cl-name">Greed</span>
+          <span class="cl-style">DIPA</span>
+          <span class="cl-abv">8.0% ABV</span>
+        </div>
+      </div>
+      <div class="product-body">
+        <div class="product-brewery" style="font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--sub);margin-bottom:.2rem">Radio City</div>
+        <div class="product-name">Greed</div>
+        <div class="product-style">DIPA · 8.0% — Brew York Collab</div>
+      </div>
+      <div class="product-foot"><span class="product-price">£5.80</span><button class="btn-add">+</button></div>
+    </div>
+    <div class="product-card">
+      <div class="product-img g6">
+        <div class="can-label">
+          <span class="cl-brewery">Beak Brewery</span>
+          <span class="cl-name">Gift<br>Box</span>
+          <span class="cl-style">6 Carefully Chosen Cans</span>
+          <span class="cl-abv">Mixed Styles</span>
+        </div>
+      </div>
+      <div class="product-body">
+        <div class="product-brewery" style="font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--sub);margin-bottom:.2rem">Beer Hatch</div>
+        <div class="product-name">The Hatch Box — 6 Can</div>
+        <div class="product-style">Curated Gift Box · Free Delivery</div>
+      </div>
+      <div class="product-foot"><span class="product-price">£28.00</span><button class="btn-add">+</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="services">
+  <div style="padding:5rem 5%">
+    <div class="section-label">More than a shop</div>
+    <h2 class="section-title">What We Do</h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card" data-num="01">
+      <div class="service-icon">📦</div>
+      <div class="service-name">Bottle Shop</div>
+      <p class="service-desc">Browse 700+ craft beers from 50+ independent breweries. New stock every week. Online delivery or visit us in Norwich.</p>
+      <a class="service-link" href="#">Shop Now</a>
+    </div>
+    <div class="service-card" data-num="02">
+      <div class="service-icon">🍺</div>
+      <div class="service-name">Mobile Bar Hire</div>
+      <p class="service-desc">Bring the Hatch to your event. Weddings, corporate dos, festivals — we bring the craft beer and run the bar.</p>
+      <a class="service-link" href="#">Get a Quote</a>
+    </div>
+    <div class="service-card" data-num="03">
+      <div class="service-icon">📍</div>
+      <div class="service-name">Markets & Events</div>
+      <p class="service-desc">Find us at markets across Norfolk. Check our calendar for upcoming dates and locations near you.</p>
+      <a class="service-link" href="#">See Dates</a>
+    </div>
+  </div>
+</section>
+
+<section class="section breweries">
+  <div class="section-label">Our Partners</div>
+  <h2 class="section-title">50+ Breweries<br>& Counting</h2>
+  <div class="brewery-strip">
+    <div class="brewery-name">All Day Brewing</div>
+    <div class="brewery-name">Ampersand</div>
+    <div class="brewery-name">Abyss</div>
+    <div class="brewery-name">Beak Brewery</div>
+    <div class="brewery-name">Burnt Mill</div>
+    <div class="brewery-name">Duration</div>
+    <div class="brewery-name">DEYA</div>
+    <div class="brewery-name">Elusive</div>
+    <div class="brewery-name">Electric Bear</div>
+    <div class="brewery-name">Holy Goat</div>
+    <div class="brewery-name">Kasteel</div>
+    <div class="brewery-name">Paulaner</div>
+    <div class="brewery-name">Radio City</div>
+    <div class="brewery-name">Three Blind Mice</div>
+    <div class="brewery-name">Two Flints</div>
+    <div class="brewery-name">Ayinger</div>
+    <div class="brewery-name">Azvex</div>
+  </div>
+</section>
+
+<div class="about-strip">
+  <div class="about-img">
+    <div style="font-size:5rem;position:relative;z-index:1">☎️</div>
+  </div>
+  <div class="about-text">
+    <p class="section-label">Our Story</p>
+    <h2 class="about-quote">Born from a<br><em>love</em> of great beer<br>in Norwich.</h2>
+    <div class="about-body">
+      <p>Beer Hatch started with a simple idea: make it easy to drink better beer. We curate the best from independent breweries across the UK and beyond — from session pales to imperial stouts.</p>
+      <p>Originally in a red phone box on Tombland, we've grown into a proper shop at 22a Wensum Street, Norwich — a former camera shop that's now home to 700+ cans and bottles. Find us there, at markets across East Anglia, or get it delivered.</p>
+    </div>
+    <a class="btn-ghost" href="#" style="margin-top:2rem;display:inline-block">Our Full Story</a>
+  </div>
+</div>
+
+<section class="section" style="background:#111;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding-top:4rem;padding-bottom:4rem">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3rem">
+    <div>
+      <div class="section-label">What's On</div>
+      <h2 class="section-title">Events &amp;<br>Happenings</h2>
+    </div>
+    <a href="https://www.beerhatch.com" target="_blank" style="font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);text-decoration:none;font-weight:600;border-bottom:1px solid var(--amber);padding-bottom:.15rem">Full calendar →</a>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);margin-bottom:1.5rem">
+    <div style="background:var(--card);padding:2rem">
+      <div style="font-size:.63rem;letter-spacing:.15em;text-transform:uppercase;color:var(--amber);font-weight:700;margin-bottom:.6rem">Wed 7 May · 8pm · Limited Tickets</div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:1.55rem;letter-spacing:.03em;color:var(--white);line-height:1.05;margin-bottom:.75rem">Burnt Mill Brewery Tasting</div>
+      <p style="font-size:.82rem;color:var(--sub);line-height:1.65;margin-bottom:1.25rem">Five-beer guided tasting with Head Brewer Sophie de Ronde. Sample the range, ask the questions, hear the story behind the beers. Small group — book early.</p>
+      <a href="https://www.beerhatch.com/product/burnt-mill-tasting-event-with-head-brewer-sophie-de-ronde/ZVS63XJX6CHJTZBS3PQF72CY" target="_blank" style="display:inline-block;background:var(--amber);color:var(--black);padding:.5rem 1.2rem;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-decoration:none">Book Tickets</a>
+    </div>
+    <div style="background:var(--card);padding:2rem">
+      <div style="font-size:.63rem;letter-spacing:.15em;text-transform:uppercase;color:var(--amber);font-weight:700;margin-bottom:.6rem">Fri 16 May · 8pm</div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:1.55rem;letter-spacing:.03em;color:var(--white);line-height:1.05;margin-bottom:.75rem">Punk Rock Karaoke</div>
+      <p style="font-size:.82rem;color:var(--sub);line-height:1.65;margin-bottom:1.25rem">Grab the mic and give it everything. All welcome, no experience required, chaos guaranteed. Probably best with a beer in hand.</p>
+      <a href="https://www.beerhatch.com" target="_blank" style="display:inline-block;border:1px solid var(--border);color:var(--sub);padding:.5rem 1.2rem;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-decoration:none">More Info</a>
+    </div>
+    <div style="background:var(--card);padding:2rem">
+      <div style="font-size:.63rem;letter-spacing:.15em;text-transform:uppercase;color:var(--amber);font-weight:700;margin-bottom:.6rem">Monthly · Real Ale</div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:1.55rem;letter-spacing:.03em;color:var(--white);line-height:1.05;margin-bottom:.75rem">Cask Nights</div>
+      <p style="font-size:.82rem;color:var(--sub);line-height:1.65;margin-bottom:1.25rem">Monthly rotating exclusive cask selections. Real ale, served the way it should be. Check our socials for the next date.</p>
+      <a href="https://www.instagram.com/beerhatch/" target="_blank" style="display:inline-block;border:1px solid var(--border);color:var(--sub);padding:.5rem 1.2rem;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-decoration:none">Follow for Dates</a>
+    </div>
+  </div>
+  <div style="background:var(--card);padding:1rem 2rem;border:1px solid var(--border);font-size:.78rem;color:var(--sub);display:flex;gap:2rem;align-items:center;flex-wrap:wrap;margin-bottom:3rem">
+    <span style="color:var(--amber);font-weight:700;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase">Also Regular:</span>
+    <span>🎤 Beer Hatch Unplugged — Open Mic Nights</span>
+    <span>🍺 Tap Takeovers — Meet the Brewers</span>
+    <span>🎵 Weekend DJ Sets (Funk, Soul &amp; Grooves)</span>
+    <span>📍 Pop-ups at St Mary's Works, Norwich</span>
+  </div>
+  <div style="border-top:1px solid var(--border);padding-top:3rem">
+    <div class="section-label">Find Us Out &amp; About</div>
+    <h3 style="font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:.03em;margin-bottom:1.5rem;color:var(--white)">Markets Across East Anglia</h3>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border)">
+      <div style="background:var(--card);padding:1.5rem 2rem">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--amber);margin-bottom:.35rem;letter-spacing:.03em">Downham Market</div>
+        <p style="font-size:.82rem;color:var(--sub);line-height:1.6">Regular appearances in Downham Market town centre. Follow @beerhatch for exact dates.</p>
+      </div>
+      <div style="background:var(--card);padding:1.5rem 2rem">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--amber);margin-bottom:.35rem;letter-spacing:.03em">Sheringham Market</div>
+        <p style="font-size:.82rem;color:var(--sub);line-height:1.6">North Norfolk coast. Great beer, sea air, good people.</p>
+      </div>
+      <div style="background:var(--card);padding:1.5rem 2rem">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--amber);margin-bottom:.35rem;letter-spacing:.03em">Hunstanton Market</div>
+        <p style="font-size:.82rem;color:var(--sub);line-height:1.6">Craft beer by the sea. Follow @beerhatch on Instagram for the schedule.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="email-section">
+  <h2 class="email-title">First to Know. First to Drink.</h2>
+  <p class="email-sub">New drops, exclusive releases, market dates. No spam, ever.</p>
+  <div class="email-form">
+    <input class="email-input" type="email" placeholder="your@email.com">
+    <button class="email-btn">Sign Up</button>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <img src="https://aff480de1dda840513e6.cdn6.editmysite.com/uploads/b/aff480de1dda840513e6d8feb3c1758835b7e4bb98aee466c54dec89796c5bda/beerhatch%20horizontal_1603806323.png?width=800&optimize=medium" alt="Beer Hatch" style="height:36px;filter:brightness(0) invert(1);margin-bottom:.85rem;display:block">
+      <p class="footer-tagline">Craft beer bottle shop based in Norwich. 700+ beers from 50+ independent breweries.</p>
+    </div>
+    <div>
+      <div class="footer-heading">Shop</div>
+      <ul class="footer-links">
+        <li><a href="#">All Beer</a></li>
+        <li><a href="#">IPAs</a></li>
+        <li><a href="#">Sours & Wild</a></li>
+        <li><a href="#">Stouts & Porters</a></li>
+        <li><a href="#">Gift Boxes</a></li>
+        <li><a href="#">Merchandise</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Services</div>
+      <ul class="footer-links">
+        <li><a href="#">Mobile Bar Hire</a></li>
+        <li><a href="#">Markets</a></li>
+        <li><a href="#">Events</a></li>
+        <li><a href="#">The Red Phone Box</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Help</div>
+      <ul class="footer-links">
+        <li><a href="#">Find Us</a></li>
+        <li><a href="#">Delivery Info</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2026 Beer Hatch Ltd · Norwich · All beers are suitable for vegans unless stated</span>
+    <div class="footer-social">
+      <a href="#">Instagram</a>
+      <a href="#">Facebook</a>
+      <a href="#">Untappd</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

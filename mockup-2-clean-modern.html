@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beer Hatch — Mockup 2: Clean Modern</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --white:#ffffff;--off:#fafaf8;--light:#f2f0ec;
+  --navy:#1a2744;--navy2:#0f1a30;
+  --amber:#e8a020;--amber2:#c88010;
+  --text:#1a1a1a;--sub:#6b7280;--mid:#9ca3af;
+  --border:#e5e7eb;--radius:12px
+}
+body{background:var(--white);color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;font-size:15px}
+
+/* NAV */
+nav{
+  background:var(--white);border-bottom:1px solid var(--border);
+  padding:0 5%;display:flex;align-items:center;
+  justify-content:space-between;height:68px;position:sticky;top:0;z-index:100
+}
+.logo{display:flex;align-items:center;gap:.6rem}
+.logo-icon{
+  width:36px;height:36px;background:var(--navy);border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem
+}
+.logo-text{font-size:1.1rem;font-weight:800;color:var(--navy);letter-spacing:-.02em}
+.logo-text span{color:var(--amber)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{
+  color:var(--sub);text-decoration:none;font-size:.85rem;font-weight:500;
+  transition:color .2s;padding:.3rem 0;border-bottom:2px solid transparent
+}
+.nav-links a:hover{color:var(--navy);border-bottom-color:var(--amber)}
+.nav-right{display:flex;align-items:center;gap:1rem}
+.nav-search{
+  display:flex;align-items:center;gap:.5rem;background:var(--light);
+  padding:.4rem .9rem;border-radius:8px;cursor:pointer
+}
+.nav-search span{font-size:.82rem;color:var(--sub)}
+.cart-btn{
+  background:var(--navy);color:#fff;padding:.5rem 1.2rem;border-radius:8px;
+  font-size:.82rem;font-weight:700;text-decoration:none;display:flex;align-items:center;gap:.5rem
+}
+.cart-count{
+  background:var(--amber);color:var(--navy);width:18px;height:18px;border-radius:50%;
+  font-size:.65rem;font-weight:800;display:flex;align-items:center;justify-content:center
+}
+
+/* HERO */
+.hero{
+  background:var(--off);padding:5rem 5% 0;
+  display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;
+  min-height:88vh;overflow:hidden
+}
+.hero-content{}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:rgba(232,160,32,.12);color:var(--amber2);
+  padding:.35rem .85rem;border-radius:20px;font-size:.75rem;font-weight:700;margin-bottom:1.75rem
+}
+.hero-tag::before{content:'📍';font-size:.7rem}
+.hero h1{
+  font-size:clamp(2.8rem,5vw,4rem);font-weight:800;line-height:1.1;
+  letter-spacing:-.03em;color:var(--navy)
+}
+.hero h1 em{
+  font-style:normal;color:var(--amber);
+  background:linear-gradient(135deg,var(--amber),#f0c040);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text
+}
+.hero-sub{
+  font-size:1rem;color:var(--sub);margin-top:1.25rem;line-height:1.7;
+  font-weight:400;max-width:420px
+}
+.hero-ctas{display:flex;gap:.75rem;margin-top:2rem;flex-wrap:wrap}
+.btn-primary{
+  background:var(--navy);color:#fff;padding:.8rem 1.8rem;border-radius:10px;
+  font-size:.88rem;font-weight:700;text-decoration:none;display:inline-block;
+  transition:background .2s
+}
+.btn-primary:hover{background:var(--navy2)}
+.btn-secondary{
+  background:var(--light);color:var(--navy);padding:.8rem 1.8rem;border-radius:10px;
+  font-size:.88rem;font-weight:600;text-decoration:none;display:inline-block;
+  border:1px solid var(--border)
+}
+.hero-trust{display:flex;gap:2rem;margin-top:2.5rem;padding-top:2rem;border-top:1px solid var(--border)}
+.trust-item{display:flex;align-items:center;gap:.5rem}
+.trust-icon{font-size:1rem}
+.trust-text{font-size:.78rem;color:var(--sub);font-weight:500}
+.hero-visual{
+  display:flex;flex-direction:column;gap:1rem;padding-bottom:0;
+  align-self:flex-end
+}
+.hero-cards-row{display:flex;gap:1rem}
+.hero-card{
+  flex:1;background:var(--white);border-radius:16px;padding:1.25rem;
+  border:1px solid var(--border);box-shadow:0 4px 24px rgba(0,0,0,.06)
+}
+.hero-card-img{
+  height:140px;border-radius:10px;margin-bottom:.85rem;
+  display:flex;align-items:center;justify-content:center;font-size:.7rem;
+  font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.7)
+}
+.hc1{background:linear-gradient(135deg,#1a3a2a,#0d5c3a)}
+.hc2{background:linear-gradient(135deg,#1a1a3a,#0d1a5c)}
+.hc3{background:linear-gradient(135deg,#2a0d1a,#5c0d2a)}
+.hero-card-name{font-size:.88rem;font-weight:700;margin-bottom:.2rem}
+.hero-card-style{font-size:.72rem;color:var(--sub)}
+.hero-card-foot{display:flex;justify-content:space-between;align-items:center;margin-top:.75rem}
+.hero-card-price{font-size:.92rem;font-weight:800;color:var(--navy)}
+.btn-addcart{
+  background:var(--amber);color:var(--white);border:none;border-radius:7px;
+  padding:.35rem .8rem;font-size:.75rem;font-weight:700;cursor:pointer
+}
+.hero-banner{
+  background:var(--navy);border-radius:16px;padding:1.25rem 1.5rem;
+  display:flex;align-items:center;justify-content:space-between
+}
+.hero-banner-text{color:#fff;font-size:.85rem;font-weight:600}
+.hero-banner-text span{color:var(--amber)}
+.hero-banner-btn{
+  background:var(--amber);color:var(--navy);padding:.4rem 1rem;border-radius:7px;
+  font-size:.78rem;font-weight:700;white-space:nowrap
+}
+
+/* CATEGORIES */
+.categories{padding:4.5rem 5%;background:var(--white)}
+.section-top{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:2rem}
+.section-label{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);margin-bottom:.4rem}
+.section-title{font-size:1.8rem;font-weight:800;color:var(--navy);letter-spacing:-.02em;line-height:1.15}
+.view-all{font-size:.82rem;color:var(--navy);text-decoration:none;font-weight:600;border-bottom:2px solid var(--amber);padding-bottom:.1rem}
+.cat-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:1rem}
+.cat-card{
+  background:var(--off);border-radius:var(--radius);padding:1.5rem 1rem;
+  text-align:center;cursor:pointer;border:2px solid transparent;
+  transition:all .2s
+}
+.cat-card:hover{border-color:var(--amber);background:rgba(232,160,32,.06)}
+.cat-icon{font-size:1.8rem;margin-bottom:.6rem}
+.cat-name{font-size:.8rem;font-weight:700;color:var(--navy)}
+.cat-count{font-size:.7rem;color:var(--sub);margin-top:.2rem}
+
+/* PRODUCTS */
+.products{padding:4rem 5%;background:var(--off)}
+.product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;margin-top:2rem}
+.pcard{background:var(--white);border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);transition:box-shadow .2s}
+.pcard:hover{box-shadow:0 8px 32px rgba(0,0,0,.1)}
+.pcard-img{
+  height:200px;display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden
+}
+.pcard-badge{
+  position:absolute;top:.75rem;left:.75rem;background:var(--amber);
+  color:var(--navy);font-size:.62rem;font-weight:800;padding:.2rem .55rem;border-radius:5px;
+  text-transform:uppercase;letter-spacing:.05em
+}
+.pcard-badge.new{background:var(--navy);color:#fff}
+.pcard-body{padding:.9rem 1rem}
+.pcard-brewery{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--amber);margin-bottom:.2rem}
+.pcard-name{font-size:.92rem;font-weight:700;margin-bottom:.2rem;color:var(--text)}
+.pcard-style{font-size:.73rem;color:var(--sub)}
+.pcard-foot{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.75rem 1rem;border-top:1px solid var(--border)
+}
+.pcard-price{font-size:.95rem;font-weight:800;color:var(--navy)}
+.pcard-add{
+  width:32px;height:32px;background:var(--navy);border:none;border-radius:8px;
+  color:#fff;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:background .15s
+}
+.pcard-add:hover{background:var(--navy2)}
+
+/* product grad */
+.pg1{background:linear-gradient(160deg,#e8f4e8,#c8e8c8)}
+.pg2{background:linear-gradient(160deg,#e8ecf4,#c8d0e8)}
+.pg3{background:linear-gradient(160deg,#f4e8e8,#e8c8c8)}
+.pg4{background:linear-gradient(160deg,#f4ece0,#e8d0a8)}
+.pg5{background:linear-gradient(160deg,#e0e8f4,#c8d8ec)}
+.pg6{background:linear-gradient(160deg,#ece0f4,#d8c8ec)}
+.pg7{background:linear-gradient(160deg,#e8f4ec,#c8e8d4)}
+.pg8{background:linear-gradient(160deg,#f4e4d8,#e8c8a8)}
+.pcard-can{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3rem
+}
+.pcard-can-brew{font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:rgba(0,0,0,.4)}
+.pcard-can-name{font-size:1.1rem;font-weight:800;color:rgba(0,0,0,.75);text-align:center;line-height:1.1}
+.pcard-can-abv{font-size:.68rem;font-weight:700;color:rgba(0,0,0,.4)}
+
+/* SERVICES BANNER */
+.services-banner{padding:4rem 5%;background:var(--navy)}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:rgba(255,255,255,.1)}
+.sb-card{background:var(--navy);padding:3rem 2.5rem}
+.sb-icon{font-size:2rem;margin-bottom:1rem}
+.sb-title{font-size:1.2rem;font-weight:800;color:#fff;margin-bottom:.6rem}
+.sb-desc{font-size:.85rem;color:rgba(255,255,255,.6);line-height:1.65}
+.sb-link{
+  display:inline-block;margin-top:1.25rem;font-size:.78rem;font-weight:700;
+  color:var(--amber);text-decoration:none;letter-spacing:.05em
+}
+
+/* GIFT BOXES */
+.gifts{padding:4.5rem 5%;background:var(--white)}
+.gifts-grid{display:grid;grid-template-columns:1fr 2fr;gap:2rem;margin-top:2rem}
+.gift-featured{
+  background:linear-gradient(135deg,var(--navy),#0f1a30);
+  border-radius:16px;padding:2.5rem;display:flex;flex-direction:column;justify-content:space-between;min-height:360px
+}
+.gift-feat-label{
+  display:inline-block;background:var(--amber);color:var(--navy);
+  font-size:.68rem;font-weight:800;padding:.3rem .7rem;border-radius:5px;
+  text-transform:uppercase;letter-spacing:.06em;margin-bottom:1.25rem
+}
+.gift-feat-name{font-size:1.6rem;font-weight:800;color:#fff;line-height:1.2;margin-bottom:.75rem}
+.gift-feat-desc{font-size:.85rem;color:rgba(255,255,255,.6);line-height:1.65}
+.gift-feat-price{font-size:1.4rem;font-weight:800;color:var(--amber);margin-top:1.5rem}
+.gift-feat-btn{
+  display:inline-block;background:var(--amber);color:var(--navy);
+  padding:.7rem 1.5rem;border-radius:8px;font-size:.85rem;font-weight:700;
+  text-decoration:none;margin-top:.75rem
+}
+.gift-cards{display:flex;flex-direction:column;gap:1rem}
+.gift-card{
+  background:var(--off);border-radius:12px;padding:1.25rem 1.5rem;
+  display:flex;align-items:center;gap:1.25rem;border:1px solid var(--border);cursor:pointer;
+  transition:border-color .2s
+}
+.gift-card:hover{border-color:var(--amber)}
+.gift-card-icon{font-size:2rem;width:50px;text-align:center;flex-shrink:0}
+.gift-card-name{font-size:.92rem;font-weight:700;margin-bottom:.2rem}
+.gift-card-desc{font-size:.78rem;color:var(--sub)}
+.gift-card-price{font-size:.95rem;font-weight:800;color:var(--navy);margin-left:auto;white-space:nowrap}
+
+/* SOCIAL PROOF */
+.reviews{padding:4rem 5%;background:var(--off);text-align:center}
+.stars-row{display:flex;justify-content:center;gap:.2rem;margin-bottom:.5rem;font-size:1.2rem;color:var(--amber)}
+.review-score{font-size:1rem;font-weight:700;color:var(--navy);margin-bottom:2rem}
+.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;text-align:left}
+.review-card{background:var(--white);border-radius:var(--radius);padding:1.5rem;border:1px solid var(--border)}
+.review-stars{color:var(--amber);font-size:.85rem;margin-bottom:.6rem}
+.review-text{font-size:.85rem;color:var(--text);line-height:1.65;font-style:italic;margin-bottom:.85rem}
+.review-author{font-size:.75rem;font-weight:700;color:var(--sub)}
+
+/* EMAIL */
+.email-section{
+  background:linear-gradient(135deg,var(--amber),#f0c040);
+  padding:4rem 5%;display:flex;align-items:center;justify-content:space-between;gap:3rem
+}
+.email-left h2{font-size:1.8rem;font-weight:800;color:var(--navy);letter-spacing:-.02em}
+.email-left p{font-size:.88rem;color:rgba(26,39,68,.7);margin-top:.5rem}
+.email-form{display:flex;gap:.5rem;flex:0 0 440px}
+.email-input{
+  flex:1;padding:.75rem 1rem;border-radius:8px;border:none;
+  font-size:.88rem;background:rgba(255,255,255,.8);color:var(--text)
+}
+.email-input:focus{outline:2px solid var(--navy);background:#fff}
+.email-btn{
+  background:var(--navy);color:#fff;padding:.75rem 1.4rem;border:none;border-radius:8px;
+  font-size:.82rem;font-weight:700;cursor:pointer;white-space:nowrap
+}
+
+/* FOOTER */
+footer{background:var(--navy2);color:#fff;padding:4rem 5% 2rem}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;padding-bottom:3rem;border-bottom:1px solid rgba(255,255,255,.1)}
+.footer-logo-row{display:flex;align-items:center;gap:.7rem;margin-bottom:.85rem}
+.footer-logo-icon{width:38px;height:38px;background:var(--amber);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.2rem}
+.footer-logo-text{font-size:1.1rem;font-weight:800;color:#fff}
+.footer-desc{font-size:.82rem;color:rgba(255,255,255,.5);line-height:1.65;max-width:260px}
+.footer-col-head{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:1rem}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:.6rem}
+.footer-links a{font-size:.83rem;color:rgba(255,255,255,.6);text-decoration:none;transition:color .2s}
+.footer-links a:hover{color:#fff}
+.footer-bottom{padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center}
+.footer-copy{font-size:.75rem;color:rgba(255,255,255,.3)}
+.footer-social{display:flex;gap:1rem}
+.footer-social a{font-size:.75rem;color:rgba(255,255,255,.4);text-decoration:none;transition:color .2s}
+.footer-social a:hover{color:#fff}
+
+.mockup-badge{
+  position:fixed;top:1rem;right:1rem;z-index:999;
+  background:var(--navy);color:var(--amber);
+  padding:.4rem 1rem;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:6px
+}
+</style>
+</head>
+<body>
+<div class="mockup-badge">Mockup 2 — Clean Modern</div>
+
+<nav>
+  <img src="https://aff480de1dda840513e6.cdn6.editmysite.com/uploads/b/aff480de1dda840513e6d8feb3c1758835b7e4bb98aee466c54dec89796c5bda/beerhatch%20horizontal_1603806323.png?width=800&optimize=medium" alt="Beer Hatch" style="height:42px">
+  <ul class="nav-links">
+    <li><a href="#">Shop Beer</a></li>
+    <li><a href="#">Gift Boxes</a></li>
+    <li><a href="#">Breweries</a></li>
+    <li><a href="#">Bar Hire</a></li>
+    <li><a href="#">Markets</a></li>
+    <li><a href="#">About</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="nav-search">
+      <span>🔍</span>
+      <span>Search beers…</span>
+    </div>
+    <a class="cart-btn" href="#">
+      🛒 Basket <div class="cart-count">0</div>
+    </a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-tag">Based in Norwich</div>
+    <h1>The Best<br>Independent<br><em>Craft Beer</em><br>In One Place</h1>
+    <p class="hero-sub">700+ beers from 50+ of the world's finest craft breweries. Delivered to your door or find us at local markets across Norfolk.</p>
+    <div class="hero-ctas">
+      <a class="btn-primary" href="#">Shop All Beer</a>
+      <a class="btn-secondary" href="#">Build a Gift Box</a>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-item"><span class="trust-icon">🚚</span><span class="trust-text">Free delivery over £40</span></div>
+      <div class="trust-item"><span class="trust-icon">✅</span><span class="trust-text">All beers vegan</span></div>
+      <div class="trust-item"><span class="trust-icon">📦</span><span class="trust-text">New stock weekly</span></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-cards-row">
+      <div class="hero-card">
+        <div class="hero-card-img hc1">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:.4rem">
+            <span style="font-size:.55rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.6)">Duration</span>
+            <span style="font-size:1.1rem;font-weight:800;color:#fff;text-align:center;line-height:1.1">Rocking Chair</span>
+            <span style="font-size:.6rem;color:rgba(255,255,255,.5);text-transform:uppercase">West Coast Pale</span>
+          </div>
+        </div>
+        <div class="hero-card-name">Rocking Chair</div>
+        <div class="hero-card-style">West Coast Pale · 4.3%</div>
+        <div class="hero-card-foot"><span class="hero-card-price">£4.20</span><button class="btn-addcart">Add</button></div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-img hc2">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:.4rem">
+            <span style="font-size:.55rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.6)">Radio City</span>
+            <span style="font-size:1.1rem;font-weight:800;color:#fff;text-align:center;line-height:1.1">Greed</span>
+            <span style="font-size:.6rem;color:rgba(255,255,255,.5);text-transform:uppercase">DIPA · 8.0%</span>
+          </div>
+        </div>
+        <div class="hero-card-name">Greed</div>
+        <div class="hero-card-style">Double IPA · 8.0%</div>
+        <div class="hero-card-foot"><span class="hero-card-price">£5.80</span><button class="btn-addcart">Add</button></div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-img hc3">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:.4rem">
+            <span style="font-size:.55rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.6)">Holy Goat</span>
+            <span style="font-size:1.1rem;font-weight:800;color:#fff;text-align:center;line-height:1.1">Spectral Lore</span>
+            <span style="font-size:.6rem;color:rgba(255,255,255,.5);text-transform:uppercase">Framboise Sour</span>
+          </div>
+        </div>
+        <div class="hero-card-name">Spectral Lore</div>
+        <div class="hero-card-style">Framboise Sour · 5.2%</div>
+        <div class="hero-card-foot"><span class="hero-card-price">£5.40</span><button class="btn-addcart">Add</button></div>
+      </div>
+    </div>
+    <div class="hero-banner">
+      <div class="hero-banner-text">🎁 <span>Gift boxes</span> from £18 — perfect for any occasion</div>
+      <div class="hero-banner-btn">Build Yours →</div>
+    </div>
+  </div>
+</section>
+
+<section class="categories">
+  <div class="section-top">
+    <div>
+      <div class="section-label">Browse by style</div>
+      <h2 class="section-title">What Are You<br>Feeling Today?</h2>
+    </div>
+    <a class="view-all" href="#">View all →</a>
+  </div>
+  <div class="cat-grid">
+    <div class="cat-card"><div class="cat-icon">🌿</div><div class="cat-name">IPAs</div><div class="cat-count">140+ beers</div></div>
+    <div class="cat-card"><div class="cat-icon">🍑</div><div class="cat-name">Sours & Wild</div><div class="cat-count">80+ beers</div></div>
+    <div class="cat-card"><div class="cat-icon">☕</div><div class="cat-name">Stouts & Porters</div><div class="cat-count">90+ beers</div></div>
+    <div class="cat-card"><div class="cat-icon">🌾</div><div class="cat-name">Pale Ales</div><div class="cat-count">120+ beers</div></div>
+    <div class="cat-card"><div class="cat-icon">🍋</div><div class="cat-name">Lagers & Pilsners</div><div class="cat-count">60+ beers</div></div>
+    <div class="cat-card"><div class="cat-icon">🎁</div><div class="cat-name">Gift Boxes</div><div class="cat-count">3 & 6 can sets</div></div>
+  </div>
+</section>
+
+<section class="products">
+  <div class="section-top">
+    <div>
+      <div class="section-label">New this week</div>
+      <h2 class="section-title">Fresh Arrivals</h2>
+    </div>
+    <a class="view-all" href="#">View all →</a>
+  </div>
+  <div class="product-grid">
+    <div class="pcard">
+      <div class="pcard-img pg1"><div class="pcard-can"><span class="pcard-can-brew">Burnt Mill</span><span class="pcard-can-name">Coastal Highway</span><span class="pcard-can-abv">7.0% West Coast IPA</span></div></div>
+      <div class="pcard-badge new">New</div>
+      <div class="pcard-body"><div class="pcard-brewery">Burnt Mill</div><div class="pcard-name">Coastal Highway</div><div class="pcard-style">West Coast IPA · 7.0% · GF</div></div>
+      <div class="pcard-foot"><span class="pcard-price">£4.50</span><button class="pcard-add">+</button></div>
+    </div>
+    <div class="pcard">
+      <div class="pcard-img pg2"><div class="pcard-can"><span class="pcard-can-brew">Ampersand</span><span class="pcard-can-name">Field Capacity</span><span class="pcard-can-abv">6.0% NEIPA</span></div></div>
+      <div class="pcard-badge">Collab</div>
+      <div class="pcard-body"><div class="pcard-brewery">Ampersand</div><div class="pcard-name">Field Capacity</div><div class="pcard-style">NEIPA · 6.0%</div></div>
+      <div class="pcard-foot"><span class="pcard-price">£4.80</span><button class="pcard-add">+</button></div>
+    </div>
+    <div class="pcard">
+      <div class="pcard-img pg3"><div class="pcard-can"><span class="pcard-can-brew">Holy Goat</span><span class="pcard-can-name">Heretic</span><span class="pcard-can-abv">7.5% Barrel Aged</span></div></div>
+      <div class="pcard-body"><div class="pcard-brewery">Holy Goat</div><div class="pcard-name">Heretic</div><div class="pcard-style">Barrel Aged Flanders · 7.5%</div></div>
+      <div class="pcard-foot"><span class="pcard-price">£6.20</span><button class="pcard-add">+</button></div>
+    </div>
+    <div class="pcard">
+      <div class="pcard-img pg4"><div class="pcard-can"><span class="pcard-can-brew">Emperor's</span><span class="pcard-can-name">Executor</span><span class="pcard-can-abv">12.6% Imperial Stout</span></div></div>
+      <div class="pcard-body"><div class="pcard-brewery">Emperor's</div><div class="pcard-name">Executor</div><div class="pcard-style">Coffee & Coconut Imperial Stout · 12.6%</div></div>
+      <div class="pcard-foot"><span class="pcard-price">£7.50</span><button class="pcard-add">+</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="services-banner">
+  <div style="padding:0 5%">
+    <div style="text-align:center;margin-bottom:3rem">
+      <div style="font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);margin-bottom:.5rem">More than a shop</div>
+      <h2 style="font-size:2rem;font-weight:800;color:#fff;letter-spacing:-.02em">Beer Hatch Does More</h2>
+    </div>
+  </div>
+  <div class="services-grid">
+    <div class="sb-card">
+      <div class="sb-icon">🍺</div>
+      <div class="sb-title">Mobile Bar Hire</div>
+      <p class="sb-desc">Bring craft beer to your wedding, corporate event, or festival. We handle everything — you just enjoy the drinks.</p>
+      <a class="sb-link" href="#">Get a quote →</a>
+    </div>
+    <div class="sb-card">
+      <div class="sb-icon">📍</div>
+      <div class="sb-title">Find Us at Markets</div>
+      <p class="sb-desc">We're out and about across Norfolk every month. Find your nearest Beer Hatch market appearance.</p>
+      <a class="sb-link" href="#">Upcoming dates →</a>
+    </div>
+    <div class="sb-card">
+      <div class="sb-icon">☎️</div>
+      <div class="sb-title">The Red Phone Box</div>
+      <p class="sb-desc">Our iconic Norwich home. Come browse in person, taste something new, and take home something brilliant.</p>
+      <a class="sb-link" href="#">Find us →</a>
+    </div>
+  </div>
+</section>
+
+<section class="gifts">
+  <div class="section-top">
+    <div>
+      <div class="section-label">For every occasion</div>
+      <h2 class="section-title">Gift Boxes</h2>
+    </div>
+  </div>
+  <div class="gifts-grid">
+    <div class="gift-featured">
+      <div>
+        <span class="gift-feat-label">Most Popular</span>
+        <div class="gift-feat-name">The Hatch Box<br>— 6 Cans</div>
+        <p class="gift-feat-desc">Six hand-picked cans from our current favourites. A perfect introduction to the world of craft beer.</p>
+      </div>
+      <div>
+        <div class="gift-feat-price">£28.00</div>
+        <a class="gift-feat-btn" href="#">Add to Basket</a>
+      </div>
+    </div>
+    <div class="gift-cards">
+      <div class="gift-card">
+        <div class="gift-card-icon">📦</div>
+        <div>
+          <div class="gift-card-name">Hatch Taster — 3 Cans</div>
+          <div class="gift-card-desc">A lighter intro. Three cans, three styles. Perfect for the curious.</div>
+        </div>
+        <div class="gift-card-price">£14.00</div>
+      </div>
+      <div class="gift-card">
+        <div class="gift-card-icon">🌿</div>
+        <div>
+          <div class="gift-card-name">The IPA Box</div>
+          <div class="gift-card-desc">Six hoppy highlights from the finest IPA producers around.</div>
+        </div>
+        <div class="gift-card-price">£28.00</div>
+      </div>
+      <div class="gift-card">
+        <div class="gift-card-icon">🎨</div>
+        <div>
+          <div class="gift-card-name">Build Your Own</div>
+          <div class="gift-card-desc">Pick 3 or 6 cans yourself. We wrap it beautifully.</div>
+        </div>
+        <div class="gift-card-price">From £14</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reviews">
+  <div class="stars-row">★★★★★</div>
+  <div class="review-score">Rated 5/5 by our customers</div>
+  <div class="review-grid">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Incredible selection. Every time I order I find something I've never seen anywhere else. Fast delivery too."</p>
+      <div class="review-author">— Sam K., Norwich</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Hired Beer Hatch for our wedding — they were absolutely brilliant. Guests are still talking about it."</p>
+      <div class="review-author">— Emma & Tom, Norfolk</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Found them at Norwich market, now I order online every month. Best bottle shop in the East of England."</p>
+      <div class="review-author">— Mike P., Norfolk</div>
+    </div>
+  </div>
+</section>
+
+<div class="email-section">
+  <div class="email-left">
+    <h2>New drops. Market dates.<br>No fluff.</h2>
+    <p>Join 3,000+ craft beer fans who get first dibs.</p>
+  </div>
+  <div class="email-form">
+    <input class="email-input" type="email" placeholder="Enter your email address">
+    <button class="email-btn">Subscribe</button>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-top">
+    <div>
+      <img src="https://aff480de1dda840513e6.cdn6.editmysite.com/uploads/b/aff480de1dda840513e6d8feb3c1758835b7e4bb98aee466c54dec89796c5bda/beerhatch%20horizontal_1603806323.png?width=800&optimize=medium" alt="Beer Hatch" style="height:36px;filter:brightness(0) invert(1);margin-bottom:.85rem;display:block">
+      <p class="footer-desc">Craft beer bottle shop based in Norwich. 700+ beers from 50+ independent breweries, delivered across the UK.</p>
+    </div>
+    <div>
+      <div class="footer-col-head">Shop</div>
+      <ul class="footer-links">
+        <li><a href="#">All Beer</a></li>
+        <li><a href="#">IPAs</a></li>
+        <li><a href="#">Sours</a></li>
+        <li><a href="#">Stouts</a></li>
+        <li><a href="#">Lagers</a></li>
+        <li><a href="#">Gift Boxes</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-head">Services</div>
+      <ul class="footer-links">
+        <li><a href="#">Mobile Bar Hire</a></li>
+        <li><a href="#">Markets</a></li>
+        <li><a href="#">The Phone Box</a></li>
+        <li><a href="#">Events</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-head">Info</div>
+      <ul class="footer-links">
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Delivery</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">Instagram</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2026 Beer Hatch · Norwich · All beers are vegan-friendly unless stated</span>
+    <div class="footer-social">
+      <a href="#">Instagram</a>
+      <a href="#">Facebook</a>
+      <a href="#">Untappd</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
