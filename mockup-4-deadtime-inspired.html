@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beer Hatch — Mockup 4: Simple Dark</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#0d0d0d;--dark:#141414;--card:#1a1a1a;--border:#242424;
+  --amber:#d4a843;--white:#ffffff;--sub:#888;
+}
+body{background:var(--black);color:var(--white);font-family:'Inter',sans-serif;font-size:15px}
+a{color:inherit;text-decoration:none}
+
+/* NAV */
+nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(13,13,13,.97);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 5%;height:62px
+}
+.logo img{height:34px;filter:brightness(0) invert(1)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:#aaa;font-weight:500;transition:color .2s}
+.nav-links a:hover{color:var(--white)}
+.nav-right{display:flex;align-items:center;gap:1.5rem}
+.nav-right a{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:#aaa}
+.cart{background:var(--amber);color:var(--black);padding:.4rem 1rem;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+
+/* HERO */
+.hero{
+  padding:7rem 5% 6rem;
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:flex-end;justify-content:space-between;gap:4rem;
+  min-height:70vh;
+  background:var(--black);
+  position:relative;overflow:hidden
+}
+.hero::after{
+  content:'';position:absolute;right:0;top:0;bottom:0;width:45%;
+  background:linear-gradient(160deg,#1a1206,#0d0d0d);
+  clip-path:polygon(8% 0,100% 0,100% 100%,0 100%);
+  z-index:0
+}
+.hero-left{position:relative;z-index:1;max-width:600px}
+.hero-eyebrow{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--amber);font-weight:600;margin-bottom:1.25rem}
+.hero h1{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(4.5rem,9vw,8.5rem);
+  line-height:.9;letter-spacing:.01em
+}
+.hero h1 span{color:var(--amber)}
+.hero-p{color:var(--sub);font-size:1rem;line-height:1.7;font-weight:300;margin-top:2rem;max-width:420px}
+.hero-btns{display:flex;gap:.75rem;margin-top:2.5rem}
+.btn-solid{background:var(--amber);color:var(--black);padding:.8rem 2rem;font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;display:inline-block;transition:opacity .2s}
+.btn-solid:hover{opacity:.85}
+.btn-outline{border:1px solid #333;color:#aaa;padding:.8rem 2rem;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;display:inline-block;transition:all .2s}
+.btn-outline:hover{border-color:#666;color:var(--white)}
+.hero-right{position:relative;z-index:1;display:flex;gap:2.5rem}
+.hero-stat .n{font-family:'Bebas Neue',sans-serif;font-size:3.5rem;color:var(--amber);line-height:1}
+.hero-stat .l{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sub);margin-top:.2rem}
+
+/* TICKER */
+.ticker{background:var(--amber);padding:.5rem 0;overflow:hidden;white-space:nowrap}
+.ticker-inner{display:inline-block;animation:tick 25s linear infinite;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--black)}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tsep{margin:0 1.5rem;opacity:.35}
+
+/* INSTAGRAM SECTION */
+.insta-section{padding:5rem 5%;border-bottom:1px solid var(--border)}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:2.5rem}
+.section-label{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);font-weight:600;margin-bottom:.5rem}
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,3.5vw,2.8rem);letter-spacing:.03em;line-height:1}
+.insta-link{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);font-weight:600;border-bottom:1px solid var(--amber);padding-bottom:.1rem;white-space:nowrap}
+
+/* Instagram carousel */
+.carousel-wrap{position:relative}
+.carousel{
+  display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;
+  scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+  padding-bottom:4px
+}
+.carousel::-webkit-scrollbar{display:none}
+.insta-card{
+  flex:0 0 calc(25% - 9px);scroll-snap-align:start;
+  aspect-ratio:1;position:relative;overflow:hidden;cursor:pointer;
+  background:var(--card);border:1px solid var(--border)
+}
+@media(max-width:900px){.insta-card{flex:0 0 calc(50% - 6px)}}
+@media(max-width:560px){.insta-card{flex:0 0 85%}}
+.insta-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease}
+.insta-card:hover img{transform:scale(1.05)}
+.insta-overlay{
+  position:absolute;inset:0;background:rgba(0,0,0,0);
+  display:flex;align-items:center;justify-content:center;
+  transition:background .25s
+}
+.insta-card:hover .insta-overlay{background:rgba(0,0,0,.45)}
+.insta-overlay-inner{opacity:0;transition:opacity .25s;text-align:center}
+.insta-card:hover .insta-overlay-inner{opacity:1}
+.insta-overlay-inner .likes{font-size:.8rem;font-weight:700;letter-spacing:.05em}
+/* Placeholder gradient cards for mockup */
+.ig1{background:linear-gradient(135deg,#1a2a1a,#2a4a1a,#3a6a2a)}
+.ig2{background:linear-gradient(135deg,#2a1a0a,#5c3a00,#8b5a00)}
+.ig3{background:linear-gradient(135deg,#0a1a2a,#0a2a4a,#1a3a6a)}
+.ig4{background:linear-gradient(135deg,#2a0a0a,#5c0a0a,#8b1a1a)}
+.ig5{background:linear-gradient(135deg,#1a0a2a,#3a0a5c,#5a1a8b)}
+.ig6{background:linear-gradient(135deg,#0a2a2a,#0a4a4a,#1a6a6a)}
+.ig7{background:linear-gradient(135deg,#2a2a0a,#4a4a00,#6a6a1a)}
+.ig8{background:linear-gradient(135deg,#1a1a1a,#2a2a2a,#3a3a3a)}
+.ig-placeholder{
+  width:100%;height:100%;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:.5rem;padding:1.5rem;text-align:center
+}
+.ig-placeholder .ig-icon{font-size:2rem;opacity:.7}
+.ig-placeholder .ig-cap{font-size:.72rem;color:rgba(255,255,255,.6);line-height:1.4}
+
+/* Carousel nav buttons */
+.car-btn{
+  position:absolute;top:50%;transform:translateY(-50%);
+  width:40px;height:40px;background:rgba(13,13,13,.9);border:1px solid var(--border);
+  color:var(--white);font-size:1rem;cursor:pointer;z-index:10;display:flex;align-items:center;justify-content:center;
+  transition:background .2s
+}
+.car-btn:hover{background:var(--amber);color:var(--black)}
+.car-prev{left:-20px}
+.car-next{right:-20px}
+.insta-note{margin-top:1rem;font-size:.72rem;color:#444;font-style:italic}
+
+/* EVENTS */
+.events-section{padding:5rem 5%;border-bottom:1px solid var(--border)}
+.events-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);margin-top:2.5rem}
+.event-card{background:var(--card);padding:2.25rem 2rem;position:relative;overflow:hidden}
+.event-card::before{
+  content:attr(data-month);
+  position:absolute;bottom:-1rem;right:1.5rem;
+  font-family:'Bebas Neue',sans-serif;font-size:6rem;line-height:1;
+  color:rgba(255,255,255,.03);pointer-events:none
+}
+.ev-date{font-size:.65rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--amber);margin-bottom:.8rem}
+.ev-name{font-family:'Bebas Neue',sans-serif;font-size:1.7rem;letter-spacing:.03em;line-height:1.05;margin-bottom:.85rem}
+.ev-desc{font-size:.83rem;color:var(--sub);line-height:1.7;margin-bottom:1.5rem}
+.ev-btn{display:inline-block;padding:.5rem 1.2rem;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;transition:all .2s}
+.ev-btn.solid{background:var(--amber);color:var(--black)}
+.ev-btn.ghost{border:1px solid #333;color:#666}
+.ev-btn.ghost:hover{border-color:#666;color:#aaa}
+.events-also{
+  margin-top:1px;background:var(--card);border-top:1px solid var(--border);
+  padding:1.25rem 2rem;display:flex;gap:2.5rem;align-items:center;flex-wrap:wrap
+}
+.events-also-label{font-size:.65rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--amber);white-space:nowrap}
+.events-also span{font-size:.8rem;color:var(--sub)}
+
+/* SERVICES */
+.services-section{padding:5rem 5%;border-bottom:1px solid var(--border);background:var(--dark)}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);margin-top:2.5rem}
+.svc{background:var(--dark);padding:3rem 2.5rem}
+.svc-num{font-family:'Bebas Neue',sans-serif;font-size:3.5rem;color:#222;line-height:1;margin-bottom:1rem}
+.svc-name{font-family:'Bebas Neue',sans-serif;font-size:1.9rem;letter-spacing:.03em;margin-bottom:.75rem}
+.svc-desc{font-size:.84rem;color:var(--sub);line-height:1.7;margin-bottom:1.5rem}
+.svc-link{font-size:.73rem;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);font-weight:600;border-bottom:1px solid var(--amber);padding-bottom:.1rem}
+
+/* ABOUT */
+.about-section{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--border)}
+.about-visual{
+  background:linear-gradient(160deg,#141414,#1a1206,#0d0d0d);
+  min-height:480px;display:flex;align-items:center;justify-content:center;
+  border-right:1px solid var(--border);position:relative;overflow:hidden
+}
+.about-visual::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 50%,rgba(212,168,67,.15),transparent 70%)
+}
+.about-monogram{
+  font-family:'Bebas Neue',sans-serif;font-size:12rem;color:rgba(212,168,67,.08);
+  line-height:1;position:relative;z-index:1;letter-spacing:.05em
+}
+.about-text{padding:5rem 5%}
+.about-q{font-family:'Bebas Neue',sans-serif;font-size:2.6rem;line-height:1.05;letter-spacing:.02em;margin-bottom:1.5rem}
+.about-q span{color:var(--amber)}
+.about-body{font-size:.87rem;color:var(--sub);line-height:1.8;max-width:460px}
+.about-body p{margin-bottom:1rem}
+.about-body p:last-child{margin-bottom:0}
+
+/* NEWSLETTER */
+.nl-section{background:var(--amber);padding:4.5rem 5%;text-align:center}
+.nl-title{font-family:'Bebas Neue',sans-serif;font-size:2.8rem;letter-spacing:.04em;color:var(--black);margin-bottom:.4rem}
+.nl-sub{font-size:.88rem;color:rgba(0,0,0,.55);margin-bottom:1.75rem}
+.nl-form{display:flex;max-width:440px;margin:0 auto;gap:0}
+.nl-input{flex:1;padding:.75rem 1rem;background:rgba(0,0,0,.1);border:none;font-size:.9rem;color:var(--black);outline:none}
+.nl-input::placeholder{color:rgba(0,0,0,.35)}
+.nl-btn{background:var(--black);color:var(--amber);padding:.75rem 1.5rem;border:none;font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+
+/* FOOTER */
+footer{background:#0a0a0a;border-top:1px solid var(--border);padding:4rem 5% 2rem}
+.footer-cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+.footer-logo img{height:32px;filter:brightness(0) invert(1);margin-bottom:.85rem;display:block}
+.footer-tagline{font-size:.8rem;color:var(--sub);line-height:1.65;max-width:240px}
+.footer-h{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--white);font-weight:600;margin-bottom:1rem}
+.footer-ul{list-style:none;display:flex;flex-direction:column;gap:.55rem}
+.footer-ul a{font-size:.8rem;color:var(--sub);transition:color .2s}
+.footer-ul a:hover{color:var(--amber)}
+.footer-bottom{border-top:1px solid var(--border);padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center}
+.footer-copy{font-size:.72rem;color:#444}
+.footer-social{display:flex;gap:1.25rem}
+.footer-social a{font-size:.72rem;color:var(--sub);letter-spacing:.08em;text-transform:uppercase;transition:color .2s}
+.footer-social a:hover{color:var(--amber)}
+
+/* MOCKUP BADGE */
+.badge{position:fixed;top:1rem;right:1rem;z-index:999;background:var(--amber);color:var(--black);padding:.35rem .9rem;font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+
+@media(max-width:768px){
+  .nav-links{display:none}
+  .hero{flex-direction:column;min-height:auto;padding:4rem 5%}
+  .hero::after{display:none}
+  .hero-right{margin-top:2rem}
+  .events-grid{grid-template-columns:1fr}
+  .services-grid{grid-template-columns:1fr}
+  .about-section{grid-template-columns:1fr}
+  .about-visual{display:none}
+  .footer-cols{grid-template-columns:1fr 1fr}
+  .insta-card{flex:0 0 calc(50% - 6px)}
+}
+</style>
+</head>
+<body>
+
+<div class="badge">Mockup 4 — Simple Dark</div>
+
+<nav>
+  <a class="logo" href="#"><img src="https://aff480de1dda840513e6.cdn6.editmysite.com/uploads/b/aff480de1dda840513e6d8feb3c1758835b7e4bb98aee466c54dec89796c5bda/beerhatch%20horizontal_1603806323.png?width=800&optimize=medium" alt="Beer Hatch"></a>
+  <ul class="nav-links">
+    <li><a href="#">Shop</a></li>
+    <li><a href="#">Events</a></li>
+    <li><a href="#">Bar Hire</a></li>
+    <li><a href="#">Markets</a></li>
+    <li><a href="#">About</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="#">Sign In</a>
+    <a class="cart" href="#">Basket (0)</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Norwich Craft Beer Bottle Shop</div>
+    <h1>Drop<br>Everything.<br><span>Drink</span><br>Better.</h1>
+    <p class="hero-p">700+ carefully chosen craft beers from 50+ independent breweries. In-store at 22a Wensum Street, Norwich — or straight to your door.</p>
+    <div class="hero-btns">
+      <a class="btn-solid" href="#">Shop All Beer</a>
+      <a class="btn-outline" href="#">Find Us</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-stat"><div class="n">700+</div><div class="l">Beers</div></div>
+    <div class="hero-stat"><div class="n">50+</div><div class="l">Breweries</div></div>
+    <div class="hero-stat"><div class="n">3</div><div class="l">Ways to get it</div></div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <span class="ticker-inner">
+    Duration<span class="tsep">·</span>Burnt Mill<span class="tsep">·</span>Ampersand<span class="tsep">·</span>DEYA<span class="tsep">·</span>Beak Brewery<span class="tsep">·</span>Elusive<span class="tsep">·</span>Abyss<span class="tsep">·</span>Holy Goat<span class="tsep">·</span>Radio City<span class="tsep">·</span>Three Blind Mice<span class="tsep">·</span>Kasteel<span class="tsep">·</span>Paulaner<span class="tsep">·</span>All Day Brewing<span class="tsep">·</span>Electric Bear<span class="tsep">·</span>Two Flints<span class="tsep">·</span>Azvex<span class="tsep">·</span>Ayinger<span class="tsep">·</span>&nbsp;
+    Duration<span class="tsep">·</span>Burnt Mill<span class="tsep">·</span>Ampersand<span class="tsep">·</span>DEYA<span class="tsep">·</span>Beak Brewery<span class="tsep">·</span>Elusive<span class="tsep">·</span>Abyss<span class="tsep">·</span>Holy Goat<span class="tsep">·</span>Radio City<span class="tsep">·</span>Three Blind Mice<span class="tsep">·</span>Kasteel<span class="tsep">·</span>Paulaner<span class="tsep">·</span>All Day Brewing<span class="tsep">·</span>Electric Bear<span class="tsep">·</span>Two Flints<span class="tsep">·</span>Azvex<span class="tsep">·</span>Ayinger<span class="tsep">·</span>&nbsp;
+  </span>
+</div>
+
+<!-- INSTAGRAM -->
+<section class="insta-section">
+  <div class="section-head">
+    <div>
+      <div class="section-label">Follow Along</div>
+      <h2 class="section-title">@beerhatch</h2>
+    </div>
+    <a class="insta-link" href="https://www.instagram.com/beerhatch/" target="_blank" rel="noopener">View on Instagram →</a>
+  </div>
+
+  <div class="carousel-wrap">
+    <button class="car-btn car-prev" onclick="scroll(-1)" aria-label="Previous">&#8592;</button>
+    <div class="carousel" id="igCarousel">
+
+      <div class="insta-card ig1">
+        <div class="ig-placeholder">
+          <div class="ig-icon">🍺</div>
+          <div class="ig-cap">Fresh drop from Duration — Coastal Highway on the shelves now</div>
+        </div>
+        <div class="insta-overlay"><div class="insta-overlay-inner"><div class="likes">♥ 142</div></div></div>
+      </div>
+
+      <div class="insta-card ig2">
+        <div class="ig-placeholder">
+          <div class="ig-icon">📦</div>
+          <div class="ig-cap">New arrivals just landed. In-store & online.</div>
+        </div>
+        <div class="insta-overlay"><div class="insta-overlay-inner"><div class="likes">♥ 98</div></div></div>
+      </div>
+
+      <div class="insta-card ig3">
+        <div class="ig-placeholder">
+          <div class="ig-icon">🎤</div>
+          <div class="ig-cap">Last night's open mic was something else. Thanks all.</div>
+        </div>
+        <div class="insta-overlay"><div class="insta-overlay-inner"><div class="likes">♥ 211</div></div></div>
+      </div>
+
+      <div class="insta-card ig4">
+        <div class="ig-placeholder">
+          <div class="ig-icon">🌊</div>
+          <div class="ig-cap">Burnt Mill tasting night — five beers, one story. Book in.</div>
+        </div>
+        <div class="insta-overlay"><div class="insta-overlay-inner"><div class="likes">♥ 187</div></div></div>
+      </div>
+
+      <div class="insta-card ig5">
+        <div class="ig-placeholder">
+          <div class="ig-icon">📍</div>
+          <div class="ig-cap">Found us at Sheringham Market this weekend ✌️</div>
+        </div>
+        <div class="insta-overlay"><div class="insta-overlay-inner"><div class="likes">♥ 76</div></div></div>
+      </div>
+
+      <div class="insta-card ig6">
+        <div class="ig-placeholder">
+          <div class="ig-icon">🍻</div>
+          <div class="ig-cap">Tap takeover tonight. Meet the brewer from 7pm.</div>
+        </div>
+        <div class="insta-overlay"><div class="insta-overlay-inner"><div class="likes">♥ 133</div></div></div>
+      </div>
+
+      <div class="insta-card ig7">
+        <div class="ig-placeholder">
+          <div class="ig-icon">🎁</div>
+          <div class="ig-cap">The Hatch Box — 6 cans, curated by us, delivered free.</div>
+        </div>
+        <div class="insta-overlay"><div class="insta-overlay-inner"><div class="likes">♥ 164</div></div></div>
+      </div>
+
+      <div class="insta-card ig8">
+        <div class="ig-placeholder">
+          <div class="ig-icon">☎️</div>
+          <div class="ig-cap">Where it all started. The red phone box on Tombland.</div>
+        </div>
+        <div class="insta-overlay"><div class="insta-overlay-inner"><div class="likes">♥ 309</div></div></div>
+      </div>
+
+    </div>
+    <button class="car-btn car-next" onclick="scroll(1)" aria-label="Next">&#8594;</button>
+  </div>
+  <p class="insta-note">* In production this carousel pulls live from the @beerhatch Instagram feed via a free embed widget (e.g. LightWidget or Elfsight — no API key needed).</p>
+</section>
+
+<!-- EVENTS -->
+<section class="events-section">
+  <div class="section-head">
+    <div>
+      <div class="section-label">What's On</div>
+      <h2 class="section-title">Events</h2>
+    </div>
+    <a class="insta-link" href="https://www.beerhatch.com" target="_blank" rel="noopener">Full calendar →</a>
+  </div>
+
+  <div class="events-grid">
+    <div class="event-card" data-month="MAY">
+      <div class="ev-date">Wed 7 May · 8pm · Limited Tickets</div>
+      <div class="ev-name">Burnt Mill Brewery Tasting</div>
+      <p class="ev-desc">Five-beer guided tasting with Head Brewer Sophie de Ronde. Sample the range, hear the story. Small group — book early.</p>
+      <a class="ev-btn solid" href="https://www.beerhatch.com/product/burnt-mill-tasting-event-with-head-brewer-sophie-de-ronde/ZVS63XJX6CHJTZBS3PQF72CY" target="_blank" rel="noopener">Book Tickets</a>
+    </div>
+    <div class="event-card" data-month="MAY">
+      <div class="ev-date">Fri 16 May · 8pm</div>
+      <div class="ev-name">Punk Rock Karaoke</div>
+      <p class="ev-desc">Grab the mic, give it everything. All welcome, no experience required. Best enjoyed with a beer in hand.</p>
+      <a class="ev-btn ghost" href="https://www.beerhatch.com" target="_blank" rel="noopener">More Info</a>
+    </div>
+    <div class="event-card" data-month="MON">
+      <div class="ev-date">Monthly · Real Ale</div>
+      <div class="ev-name">Cask Nights</div>
+      <p class="ev-desc">Rotating exclusive cask selections served the way they should be. Follow our socials for the next date.</p>
+      <a class="ev-btn ghost" href="https://www.instagram.com/beerhatch/" target="_blank" rel="noopener">Follow for Dates</a>
+    </div>
+  </div>
+
+  <div class="events-also">
+    <span class="events-also-label">Also Regular:</span>
+    <span>🎤 Beer Hatch Unplugged — Open Mic</span>
+    <span>🍺 Tap Takeovers — Meet the Brewers</span>
+    <span>🎵 Weekend DJ Sets</span>
+    <span>📍 Pop-ups at St Mary's Works</span>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section">
+  <div class="section-head">
+    <div>
+      <div class="section-label">More Than a Shop</div>
+      <h2 class="section-title">What We Do</h2>
+    </div>
+  </div>
+  <div class="services-grid">
+    <div class="svc">
+      <div class="svc-num">01</div>
+      <div class="svc-name">Bottle Shop</div>
+      <p class="svc-desc">700+ craft beers from 50+ independent breweries. New stock every week. Visit us in Norwich or order online.</p>
+      <a class="svc-link" href="#">Shop Now</a>
+    </div>
+    <div class="svc">
+      <div class="svc-num">02</div>
+      <div class="svc-name">Mobile Bar Hire</div>
+      <p class="svc-desc">Weddings, corporate events, festivals — we bring the craft beer and run the bar. Get in touch for a quote.</p>
+      <a class="svc-link" href="#">Get a Quote</a>
+    </div>
+    <div class="svc">
+      <div class="svc-num">03</div>
+      <div class="svc-name">Markets & Events</div>
+      <p class="svc-desc">Find us across Norfolk and East Anglia — Downham Market, Sheringham, Hunstanton and more.</p>
+      <a class="svc-link" href="#">See Dates</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<div class="about-section">
+  <div class="about-visual">
+    <div class="about-monogram">BH</div>
+  </div>
+  <div class="about-text">
+    <div class="section-label">Our Story</div>
+    <h2 class="about-q">Born from a love of<br>great beer in <span>Norwich.</span></h2>
+    <div class="about-body">
+      <p>Beer Hatch started with a simple idea: make it easy to drink better beer. We curate the best from independent breweries across the UK and beyond.</p>
+      <p>Originally in a red phone box on Tombland, we've grown into a proper shop at 22a Wensum Street — a former camera shop now home to 700+ cans and bottles. Find us there, at markets across East Anglia, or get it delivered.</p>
+    </div>
+    <a class="btn-outline" href="#" style="margin-top:2rem;display:inline-block">Our Full Story</a>
+  </div>
+</div>
+
+<!-- NEWSLETTER -->
+<section class="nl-section">
+  <h2 class="nl-title">First to Know. First to Drink.</h2>
+  <p class="nl-sub">New drops, exclusive releases, market dates. No spam, ever.</p>
+  <div class="nl-form">
+    <input class="nl-input" type="email" placeholder="your@email.com">
+    <button class="nl-btn">Sign Up</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-cols">
+    <div>
+      <div class="footer-logo"><img src="https://aff480de1dda840513e6.cdn6.editmysite.com/uploads/b/aff480de1dda840513e6d8feb3c1758835b7e4bb98aee466c54dec89796c5bda/beerhatch%20horizontal_1603806323.png?width=800&optimize=medium" alt="Beer Hatch"></div>
+      <p class="footer-tagline">Craft beer bottle shop in Norwich. 700+ beers from 50+ independent breweries.</p>
+    </div>
+    <div>
+      <div class="footer-h">Shop</div>
+      <ul class="footer-ul">
+        <li><a href="#">All Beer</a></li>
+        <li><a href="#">Gift Boxes</a></li>
+        <li><a href="#">Merchandise</a></li>
+        <li><a href="#">Find Beer</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-h">Visit</div>
+      <ul class="footer-ul">
+        <li><a href="#">22a Wensum Street</a></li>
+        <li><a href="#">Mobile Bar Hire</a></li>
+        <li><a href="#">Markets</a></li>
+        <li><a href="#">Events</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-h">Help</div>
+      <ul class="footer-ul">
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Delivery Info</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">The Red Phone Box</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2026 Beer Hatch Ltd · Norwich · All beers suitable for vegans unless stated</span>
+    <div class="footer-social">
+      <a href="https://www.instagram.com/beerhatch/" target="_blank" rel="noopener">Instagram</a>
+      <a href="#">Facebook</a>
+      <a href="#">Untappd</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const c = document.getElementById('igCarousel');
+function scroll(dir) {
+  const w = c.querySelector('.insta-card').offsetWidth + 12;
+  c.scrollBy({ left: dir * w * 2, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
